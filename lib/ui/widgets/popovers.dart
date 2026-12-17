@@ -203,7 +203,7 @@ class _PenPopoverCard extends StatelessWidget {
             }).toList(growable: false),
           ),
           const SizedBox(height: 14),
-          // Stroke width chips
+          // Stroke width selector (compact MD3 tonal pills — zero overflow)
           Row(
             children: StageController.defaultStrokeWidths.map((w) {
               final selected = (controller.penStrokeWidth - w).abs() < 0.2;
@@ -216,28 +216,61 @@ class _PenPopoverCard extends StatelessWidget {
               return Expanded(
                 child: Padding(
                   padding: const EdgeInsets.symmetric(horizontal: 3),
-                  child: ChoiceChip(
-                    key: ValueKey<String>('pen_width_$w'),
-                    selected: selected,
-                    showCheckmark: false,
-                    label: Row(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: <Widget>[
-                        Container(
-                          width: (w * 0.9).clamp(4.0, 12.0),
-                          height: (w * 0.9).clamp(4.0, 12.0),
-                          decoration: BoxDecoration(
-                            color: selected
-                                ? cs.onSecondaryContainer
-                                : cs.onSurfaceVariant,
-                            shape: BoxShape.circle,
-                          ),
-                        ),
-                        const SizedBox(width: 5),
-                        Text(label, style: const TextStyle(fontSize: 12)),
-                      ],
+                  child: Material(
+                    color: selected
+                        ? cs.secondaryContainer
+                        : cs.surfaceContainerHigh,
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(12),
+                      side: BorderSide(
+                        color: selected
+                            ? cs.primary.withValues(alpha: 0.7)
+                            : cs.outlineVariant.withValues(alpha: 0.4),
+                      ),
                     ),
-                    onSelected: (_) => controller.setPenStrokeWidth(w),
+                    child: InkWell(
+                      key: ValueKey<String>('pen_width_$w'),
+                      borderRadius: BorderRadius.circular(12),
+                      onTap: () => controller.setPenStrokeWidth(w),
+                      child: Padding(
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 6,
+                          vertical: 8,
+                        ),
+                        child: Row(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          mainAxisSize: MainAxisSize.min,
+                          children: <Widget>[
+                            Container(
+                              width: (w * 0.85).clamp(4.0, 11.0),
+                              height: (w * 0.85).clamp(4.0, 11.0),
+                              decoration: BoxDecoration(
+                                color: selected
+                                    ? cs.onSecondaryContainer
+                                    : cs.onSurfaceVariant,
+                                shape: BoxShape.circle,
+                              ),
+                            ),
+                            const SizedBox(width: 5),
+                            Flexible(
+                              child: Text(
+                                label,
+                                overflow: TextOverflow.ellipsis,
+                                style: TextStyle(
+                                  fontSize: 12,
+                                  fontWeight: selected
+                                      ? FontWeight.w600
+                                      : FontWeight.w500,
+                                  color: selected
+                                      ? cs.onSecondaryContainer
+                                      : cs.onSurface,
+                                ),
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
                   ),
                 ),
               );
