@@ -1,6 +1,6 @@
 import 'dart:async';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../../camera/camera_models.dart';
 import '../../canvas/ink_models.dart';
@@ -90,7 +90,7 @@ class _PopoverShell extends StatelessWidget {
                       color: cs.onSurface,
                     ),
                   ),
-                  if (trailing != null) trailing!,
+                  ?trailing,
                 ],
               ),
               const SizedBox(height: 12),
@@ -224,8 +224,8 @@ class _PenPopoverCard extends StatelessWidget {
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: <Widget>[
                         Container(
-                          width: (w * 0.9).clamp(4, 12),
-                          height: (w * 0.9).clamp(4, 12),
+                          width: (w * 0.9).clamp(4.0, 12.0),
+                          height: (w * 0.9).clamp(4.0, 12.0),
                           decoration: BoxDecoration(
                             color: selected
                                 ? cs.onSecondaryContainer
@@ -401,7 +401,7 @@ class _SettingsPopoverCard extends StatelessWidget {
       title: '展台设置',
       width: 360,
       trailing: Text(
-        '${rotDeg}° · ${(controller.activeViewport.scale * 100).round()}%',
+        '$rotDeg° · ${(controller.activeViewport.scale * 100).round()}%',
         style: TextStyle(
           fontSize: 12,
           fontWeight: FontWeight.w600,

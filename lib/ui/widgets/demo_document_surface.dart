@@ -1,6 +1,6 @@
 import 'dart:ui' as ui;
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Clean optical standby / demo document sheet rendered when no physical UVC
 /// camera is connected (e.g., first launch before plugging in a visualizer or
@@ -166,7 +166,7 @@ void _paintDemoDocument(Canvas canvas, Size size, {required int variant}) {
     maxWidth: contentRight - contentLeft,
     style: TextStyle(
       color: const Color(0xFF1A202C),
-      fontSize: (paperH * 0.052).clamp(16, 30),
+      fontSize: (paperH * 0.052).clamp(16.0, 30.0).toDouble(),
       fontWeight: FontWeight.w700,
     ),
   );
@@ -182,7 +182,7 @@ void _paintDemoDocument(Canvas canvas, Size size, {required int variant}) {
   cursorY += paperH * 0.055;
 
   // Problem text lines
-  final bodyFontSize = (paperH * 0.036).clamp(12, 21);
+  final bodyFontSize = (paperH * 0.036).clamp(12.0, 21.0).toDouble();
   _drawText(
     canvas,
     '例 1. 已知二次函数 y = ax² + bx + c 的图像经过点 A(-1, 0)、B(3, 0) 与 C(0, 3)：',

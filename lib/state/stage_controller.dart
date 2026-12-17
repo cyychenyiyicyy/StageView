@@ -34,15 +34,13 @@ class StageController extends ChangeNotifier {
     PhotoTextureLruPool? photoTexturePool,
     InkCacheLruPool? inkCachePool,
     this.inkLogicalSize = const ui.Size(1920, 1080),
-    Future<void> Function()? onMinimizeWindow,
-    Future<void> Function()? onExitApp,
+    this.onMinimizeWindow,
+    this.onExitApp,
   }) : camera = cameraController ?? StageCameraController(),
        _photoStore = photoStore ?? PhotoDiskStore(),
        photoTextures = photoTexturePool ?? PhotoTextureLruPool(),
        inkCaches =
-           inkCachePool ?? InkCacheLruPool(logicalSize: inkLogicalSize),
-       _onMinimizeWindow = onMinimizeWindow,
-       _onExitApp = onExitApp {
+           inkCachePool ?? InkCacheLruPool(logicalSize: inkLogicalSize) {
     camera.addListener(_handleCameraChanged);
   }
 
@@ -69,8 +67,8 @@ class StageController extends ChangeNotifier {
   final PhotoTextureLruPool photoTextures;
   final InkCacheLruPool inkCaches;
   final ui.Size inkLogicalSize;
-  final Future<void> Function()? _onMinimizeWindow;
-  final Future<void> Function()? _onExitApp;
+  final Future<void> Function()? onMinimizeWindow;
+  final Future<void> Function()? onExitApp;
 
   /// Separate notifier for the currently active live stroke so pointer moves
   /// repaint ONLY Layer 2 without rebuilding the Scaffold or dock!
@@ -506,8 +504,8 @@ class StageController extends ChangeNotifier {
   Future<void> minimizeWindow() async {
     closePopovers();
     await camera.pauseUpload();
-    if (_onMinimizeWindow != null) {
-      await _onMinimizeWindow();
+    if (onMinimizeWindow != null) {
+      await onMinimizeWindow!();
     }
   }
 
@@ -519,8 +517,8 @@ class StageController extends ChangeNotifier {
 
   Future<void> exitApplication() async {
     await camera.shutdown();
-    if (_onExitApp != null) {
-      await _onExitApp();
+    if (onExitApp != null) {
+      await onExitApp!();
     }
   }
 

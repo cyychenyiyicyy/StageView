@@ -1,10 +1,10 @@
+// ignore_for_file: deprecated_member_use
 import 'dart:async';
 import 'dart:io';
 
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
-import 'package:flutter_localizations/flutter_localizations.dart';
-import 'package:window_manager/window_manager.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:window_manager/legacy.dart';
 
 import 'app/theme.dart';
 import 'state/stage_controller.dart';
@@ -13,8 +13,14 @@ import 'ui/stage_screen.dart';
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
 
+  final safeMode =
+      !kIsWeb &&
+      Platform.isLinux &&
+      Platform.environment['STAGEVIEW_SAFE_MODE'] == '1';
   final isDesktop =
-      !kIsWeb && (Platform.isWindows || Platform.isLinux || Platform.isMacOS);
+      !kIsWeb &&
+      !safeMode &&
+      (Platform.isWindows || Platform.isLinux || Platform.isMacOS);
 
   if (isDesktop) {
     await windowManager.ensureInitialized();
@@ -42,11 +48,13 @@ Future<void> main() async {
         ? () async {
             await windowManager.destroy();
           }
-        : null,
+        : () async {
+            exit(0);
+          },
   );
   unawaited(controller.initialize());
 
-  runApp(StageViewApp(controller: controller));
+  runApp(StageViewApp(controller: controller, enableWindowHooks: isDesktop));
 }
 
 class StageViewApp extends StatefulWidget {
@@ -54,10 +62,12 @@ class StageViewApp extends StatefulWidget {
     super.key,
     required this.controller,
     this.fontFamily,
+    this.enableWindowHooks = false,
   });
 
   final StageController controller;
   final String? fontFamily;
+  final bool enableWindowHooks;
 
   @override
   State<StageViewApp> createState() => _StageViewAppState();
@@ -67,8 +77,7 @@ class _StageViewAppState extends State<StageViewApp> with WindowListener {
   @override
   void initState() {
     super.initState();
-    if (!kIsWeb &&
-        (Platform.isWindows || Platform.isLinux || Platform.isMacOS)) {
+    if (widget.enableWindowHooks) {
       windowManager.addListener(this);
     }
   }
@@ -85,8 +94,7 @@ class _StageViewAppState extends State<StageViewApp> with WindowListener {
 
   @override
   void dispose() {
-    if (!kIsWeb &&
-        (Platform.isWindows || Platform.isLinux || Platform.isMacOS)) {
+    if (widget.enableWindowHooks) {
       windowManager.removeListener(this);
     }
     super.dispose();
@@ -104,11 +112,7 @@ class _StageViewAppState extends State<StageViewApp> with WindowListener {
         Locale('zh', 'CN'),
         Locale('en', 'US'),
       ],
-      localizationsDelegates: const <LocalizationsDelegate<dynamic>>[
-        GlobalMaterialLocalizations.delegate,
-        GlobalWidgetsLocalizations.delegate,
-        GlobalCupertinoLocalizations.delegate,
-      ],
+      localizationsDelegates: GlobalMaterialLocalizations.delegates,
       home: StageScreen(controller: widget.controller),
     );
   }

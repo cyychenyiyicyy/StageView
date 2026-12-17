@@ -25,7 +25,7 @@ class CameraResolution {
   final int fps;
   final String? label;
 
-  String get displayName => label ?? '${width}×$height · ${fps}fps';
+  String get displayName => label ?? '$width×$height · ${fps}fps';
 
   static const List<CameraResolution> presets = <CameraResolution>[
     CameraResolution(width: 1920, height: 1080, fps: 30, label: '1080p · 30fps'),

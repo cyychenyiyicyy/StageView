@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Strict Material Design 3 theme crafted for StageView classroom visualizers.
 ///
