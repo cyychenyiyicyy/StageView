@@ -1,0 +1,29 @@
+name: stageview
+description: >-
+  StageView — 更好的跨平台视频展台软件（Flutter MD3 原生架构，支持 Windows 与 Linux 零拷贝 UVC 采集、离屏烘焙批注与 LRU 多图瞬切）。
+publish_to: none
+version: 0.1.0-beta.1+1
+
+environment:
+  sdk: ^3.13.0
+  flutter: '>=3.50.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+  path: ^1.9.1
+  path_provider: ^2.1.5
+  window_manager: ^0.7.1
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/icons/
+    - LICENSE

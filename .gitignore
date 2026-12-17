@@ -1,0 +1,22 @@
+# Flutter / Dart
+.dart_tool/
+.packages
+build/
+.flutter-plugins
+.flutter-plugins-dependencies
+*.iml
+*.ipr
+*.iws
+.idea/
+.vscode/
+
+# Generated registrant files (recreated by flutter pub get)
+linux/flutter/ephemeral/
+windows/flutter/ephemeral/
+
+# Screenshots & temp
+screenshots/
+.tmp/
+*.log
+.DS_Store
+Thumbs.db
