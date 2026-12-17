@@ -190,6 +190,8 @@ jobs:
       - name: Build Windows x64 Release & Test Installer
         shell: pwsh
         run: |
+          $ErrorActionPreference = 'Stop'
+          $PSNativeCommandUseErrorActionPreference = $true
           flutter config --enable-windows-desktop
           flutter pub get
           flutter build windows --release --no-pub

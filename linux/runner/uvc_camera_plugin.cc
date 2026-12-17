@@ -123,6 +123,9 @@ bool decode_mjpeg_to_rgba(const uint8_t* data, size_t len,
 }  // namespace
 
 // --- Custom FlPixelBufferTexture subclass ---
+typedef struct _StageViewCameraTexture StageViewCameraTexture;
+typedef struct _StageViewCameraTextureClass StageViewCameraTextureClass;
+
 struct _StageViewCameraTexture {
   FlPixelBufferTexture parent_instance;
   std::mutex* frame_mutex;
@@ -131,11 +134,16 @@ struct _StageViewCameraTexture {
   int* height;
 };
 
-G_DECLARE_FINAL_TYPE(StageViewCameraTexture, stageview_camera_texture,
-                     STAGEVIEW, CAMERA_TEXTURE, FlPixelBufferTexture)
+struct _StageViewCameraTextureClass {
+  FlPixelBufferTextureClass parent_class;
+};
 
 G_DEFINE_TYPE(StageViewCameraTexture, stageview_camera_texture,
               fl_pixel_buffer_texture_get_type())
+
+#define STAGEVIEW_CAMERA_TEXTURE(obj) \
+  (G_TYPE_CHECK_INSTANCE_CAST((obj), stageview_camera_texture_get_type(), \
+                              StageViewCameraTexture))
 
 static gboolean stageview_camera_texture_copy_pixels(
     FlPixelBufferTexture* texture, const uint8_t** out_buffer, uint32_t* width,

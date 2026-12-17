@@ -16,6 +16,7 @@ $runtime = Get-ChildItem -Path (Join-Path $vs 'VC/Redist/MSVC/*/x64/Microsoft.VC
     Sort-Object FullName -Descending | Select-Object -First 1
 if (!$runtime) { throw 'No release CRT found' }
 Get-ChildItem -LiteralPath $runtime.FullName -Filter '*.dll' | Copy-Item -Destination $release
+if (!(Test-Path (Join-Path $release 'stageview.exe'))) { throw 'Missing stageview.exe in Release output' }
 if (!(Test-Path (Join-Path $release 'msvcp140.dll'))) { throw 'Missing Visual C++ runtime' }
 
 # Generate crisp MD3-styled installer wizard BMPs from icon512.png

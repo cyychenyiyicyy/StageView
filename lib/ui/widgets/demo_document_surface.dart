@@ -21,11 +21,12 @@ class DemoDocumentSurface extends StatelessWidget {
     int width = 1280,
     int height = 720,
     int variant = 0,
+    String? fontFamily,
   }) async {
     final recorder = ui.PictureRecorder();
     final canvas = ui.Canvas(recorder);
     final size = ui.Size(width.toDouble(), height.toDouble());
-    _paintDemoDocument(canvas, size, variant: variant);
+    _paintDemoDocument(canvas, size, variant: variant, fontFamily: fontFamily);
     final picture = recorder.endRecording();
     final image = await picture.toImage(width, height);
     picture.dispose();
@@ -34,13 +35,14 @@ class DemoDocumentSurface extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final fontFamily = DefaultTextStyle.of(context).style.fontFamily;
     return CustomPaint(
-      painter: const _DemoDocumentPainter(),
+      painter: _DemoDocumentPainter(fontFamily: fontFamily),
       child: Stack(
         children: <Widget>[
           Positioned(
-            right: 20,
-            bottom: 20,
+            right: 16,
+            top: 14,
             child: IgnorePointer(
               ignoring: onRefreshCamera == null,
               child: Material(
@@ -85,18 +87,26 @@ class DemoDocumentSurface extends StatelessWidget {
 }
 
 class _DemoDocumentPainter extends CustomPainter {
-  const _DemoDocumentPainter();
+  const _DemoDocumentPainter({this.fontFamily});
+
+  final String? fontFamily;
 
   @override
   void paint(Canvas canvas, Size size) {
-    _paintDemoDocument(canvas, size, variant: 0);
+    _paintDemoDocument(canvas, size, variant: 0, fontFamily: fontFamily);
   }
 
   @override
-  bool shouldRepaint(covariant _DemoDocumentPainter oldDelegate) => false;
+  bool shouldRepaint(covariant _DemoDocumentPainter oldDelegate) =>
+      oldDelegate.fontFamily != fontFamily;
 }
 
-void _paintDemoDocument(Canvas canvas, Size size, {required int variant}) {
+void _paintDemoDocument(
+  Canvas canvas,
+  Size size, {
+  required int variant,
+  String? fontFamily,
+}) {
   // Subtle tabletop desk background
   final deskPaint = Paint()
     ..shader = const LinearGradient(
@@ -168,6 +178,7 @@ void _paintDemoDocument(Canvas canvas, Size size, {required int variant}) {
       color: const Color(0xFF1A202C),
       fontSize: (paperH * 0.052).clamp(16.0, 30.0).toDouble(),
       fontWeight: FontWeight.w700,
+      fontFamily: fontFamily,
     ),
   );
   cursorY += paperH * 0.095;
@@ -192,6 +203,7 @@ void _paintDemoDocument(Canvas canvas, Size size, {required int variant}) {
       color: const Color(0xFF2D3748),
       fontSize: bodyFontSize,
       height: 1.5,
+      fontFamily: fontFamily,
     ),
   );
   cursorY += paperH * 0.12;
@@ -205,6 +217,7 @@ void _paintDemoDocument(Canvas canvas, Size size, {required int variant}) {
       color: const Color(0xFF4A5568),
       fontSize: bodyFontSize * 0.94,
       height: 1.7,
+      fontFamily: fontFamily,
     ),
   );
   cursorY += paperH * 0.18;

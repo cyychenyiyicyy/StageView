@@ -115,8 +115,10 @@ void main() {
       await tester.runAsync(() async {
         for (int i = 0; i < 3; i++) {
           await controller.capturePhoto(
-            fallbackImageBuilder: () =>
-                DemoDocumentSurface.renderSnapshotImage(variant: i),
+            fallbackImageBuilder: () => DemoDocumentSurface.renderSnapshotImage(
+              variant: i,
+              fontFamily: fontFamily,
+            ),
           );
         }
         controller.toggleDrawer();
@@ -132,6 +134,8 @@ void main() {
         await controller.endStroke();
       });
 
+      // Let shutter flash & toast settle cleanly before capturing review shot
+      await tester.pump(const Duration(milliseconds: 300));
       await tester.pumpAndSettle();
       await _captureWidgetPng(
         tester,

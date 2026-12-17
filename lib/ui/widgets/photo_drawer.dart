@@ -314,13 +314,24 @@ class _PhotoCardTile extends StatelessWidget {
                           color: cs.primaryContainer.withValues(alpha: 0.7),
                           borderRadius: BorderRadius.circular(8),
                         ),
-                        child: Text(
-                          '✎ $strokeCount',
-                          style: TextStyle(
-                            fontSize: 10.5,
-                            fontWeight: FontWeight.w600,
-                            color: cs.onPrimaryContainer,
-                          ),
+                        child: Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: <Widget>[
+                            Icon(
+                              Icons.edit_rounded,
+                              size: 11,
+                              color: cs.onPrimaryContainer,
+                            ),
+                            const SizedBox(width: 3),
+                            Text(
+                              '$strokeCount',
+                              style: TextStyle(
+                                fontSize: 10.5,
+                                fontWeight: FontWeight.w600,
+                                color: cs.onPrimaryContainer,
+                              ),
+                            ),
+                          ],
                         ),
                       ),
                     IconButton(

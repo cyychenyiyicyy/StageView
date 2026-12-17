@@ -23,7 +23,6 @@ OutputBaseFilename=StageView-{#BuildName}-Setup-x64
 Compression=lzma2
 SolidCompression=yes
 WizardStyle=modern
-WizardResizable=no
 WizardSizePercent=110
 WizardSmallImageFile=..\build\installer-art\mark.bmp
 WizardImageFile=..\build\installer-art\side.bmp
@@ -42,7 +41,6 @@ LanguageID=$0804
 DialogFontName=Microsoft YaHei UI
 DialogFontSize=10
 WelcomeFontName=Microsoft YaHei UI
-TitleFontName=Microsoft YaHei UI
 
 [Messages]
 SetupAppTitle=StageView 安装程序

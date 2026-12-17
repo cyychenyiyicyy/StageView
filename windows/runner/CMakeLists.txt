@@ -24,6 +24,7 @@ target_compile_definitions(${BINARY_NAME} PRIVATE "NOMINMAX")
 target_link_libraries(${BINARY_NAME} PRIVATE
   flutter
   flutter_wrapper_app
+  flutter_wrapper_plugin
   "dwmapi.lib"
   "mf.lib"
   "mfplat.lib"
