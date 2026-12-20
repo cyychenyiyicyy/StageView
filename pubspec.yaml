@@ -2,7 +2,7 @@ name: stageview
 description: >-
   StageView — 更好的跨平台视频展台软件（Flutter MD3 原生架构，支持 Windows 与 Linux 零拷贝 UVC 采集、离屏烘焙批注与 LRU 多图瞬切）。
 publish_to: none
-version: 0.1.0-beta.1+1
+version: 0.1.0+1
 
 environment:
   sdk: ^3.13.0

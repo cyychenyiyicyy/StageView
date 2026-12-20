@@ -1,14 +1,14 @@
-name: StageView Test Build & Verification (Win + Linux)
+name: StageView Build, Test & Release (Win + Linux)
 
 on:
   push:
     branches: [main]
+    tags: ['v*']
   pull_request:
   workflow_dispatch:
 
-# Strictly test builds & CI verification artifacts only — NO formal releases.
 permissions:
-  contents: read
+  contents: write
 
 env:
   FLUTTER_VERSION: '3.50.1'
@@ -196,7 +196,8 @@ jobs:
           flutter pub get
           flutter build windows --release --no-pub
           $ver = (Select-String -Path pubspec.yaml -Pattern '^version:\s*([^+]+)').Matches[0].Groups[1].Value.Trim()
-          ./installer/build.ps1 -Version $ver -BuildName "$ver-test"
+          $buildName = if ($env:GITHUB_REF -like 'refs/tags/v*') { $ver } else { "$ver-test" }
+          ./installer/build.ps1 -Version $ver -BuildName $buildName
           Get-ChildItem build/distribution | Format-Table Name, Length
       - name: Smoke test Windows install, reinstall, and uninstall
         shell: pwsh
@@ -205,3 +206,34 @@ jobs:
         with:
           name: StageView-Windows-TestBuild
           path: build/distribution/
+
+  publish-release:
+    needs: [verify-linux-deb, build-windows]
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v6
+        with:
+          path: artifacts
+      - name: Verify checksums and publish GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          tag="$GITHUB_REF_NAME"
+          ver="${tag#v}"
+          grep -Fq "version: $ver+" pubspec.yaml
+          (cd artifacts/StageView-Linux-TestBuild && sha256sum -c *.sha256)
+          (cd artifacts/StageView-Windows-TestBuild && tr -d '\r' < "StageView-$ver-Setup-x64.exe.sha256" | sha256sum -c -)
+          (cd artifacts/StageView-Windows-TestBuild && tr -d '\r' < "StageView-$ver-win-x64-portable.zip.sha256" | sha256sum -c -)
+          ui="StageView-$ver-ui-screenshots.zip"
+          zip -j "$ui" artifacts/StageView-UI-Preview/*.png
+          gh release create "$tag" --verify-tag --latest --notes-file RELEASE_NOTES.md \
+            --title "StageView $tag" "$ui" \
+            artifacts/StageView-Linux-TestBuild/"stageview_${ver}_amd64.deb"{,.sha256} \
+            artifacts/StageView-Linux-TestBuild/"StageView-$ver-linux-x64.tar.gz"{,.sha256} \
+            artifacts/StageView-Windows-TestBuild/"StageView-$ver-Setup-x64.exe"{,.sha256} \
+            artifacts/StageView-Windows-TestBuild/"StageView-$ver-win-x64-portable.zip"{,.sha256}

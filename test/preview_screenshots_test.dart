@@ -134,8 +134,8 @@ void main() {
         await controller.endStroke();
       });
 
-      // Let shutter flash & toast settle cleanly before capturing review shot
-      await tester.pump(const Duration(milliseconds: 300));
+      // Let shutter flash & transient toast fade out before capturing review shot
+      await tester.pump(const Duration(milliseconds: 2500));
       await tester.pumpAndSettle();
       await _captureWidgetPng(
         tester,

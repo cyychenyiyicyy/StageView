@@ -136,6 +136,17 @@ void main() {
     expect(controller.selectedPhotoId, photoId);
     expect(find.byKey(ValueKey<String>('photo_mask_$photoId')), findsOneWidget);
     expect(find.text('再次点击返回实时画面'), findsOneWidget);
+    // Top-left brand badge must remain fixed (Logo + StageView) during review
+    final brandBadge = find.byKey(const ValueKey<String>('hud_brand_badge'));
+    expect(brandBadge, findsOneWidget);
+    expect(
+      find.descendant(of: brandBadge, matching: find.text('StageView')),
+      findsOneWidget,
+    );
+    expect(
+      find.descendant(of: brandBadge, matching: find.byType(Image)),
+      findsOneWidget,
+    );
 
     // Second click on same photo: returns to live camera and hides mask
     await tester.runAsync(() async {
@@ -145,6 +156,10 @@ void main() {
     await tester.pumpAndSettle();
     expect(controller.selectedPhotoId, isNull);
     expect(find.byKey(ValueKey<String>('photo_mask_$photoId')), findsNothing);
+    expect(
+      find.descendant(of: brandBadge, matching: find.text('StageView')),
+      findsOneWidget,
+    );
 
     controller.dispose();
   });

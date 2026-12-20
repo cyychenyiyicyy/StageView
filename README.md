@@ -10,8 +10,11 @@
 支持 **Windows** 与 **全部主流 Linux 发行版** · 极速切图 · 海量笔迹零卡顿
 
 <p>
+  <a href="https://github.com/cyychenyiyicyy/StageView/releases/latest">
+    <img src="https://img.shields.io/github/v/release/cyychenyiyicyy/StageView?style=flat-square&color=1A64E8&label=Release" alt="Latest Release" />
+  </a>
   <a href="https://github.com/cyychenyiyicyy/StageView/actions/workflows/test-build.yml">
-    <img src="https://img.shields.io/github/actions/workflow/status/cyychenyiyicyy/StageView/test-build.yml?branch=main&style=flat-square&label=Test%20Build%20CI" alt="Test Build CI" />
+    <img src="https://img.shields.io/github/actions/workflow/status/cyychenyiyicyy/StageView/test-build.yml?branch=main&style=flat-square&label=Desktop%20CI" alt="Desktop CI" />
   </a>
   <img src="https://img.shields.io/badge/Platform-Windows%20%7C%20Linux-1A64E8?style=flat-square" alt="Platforms" />
   <img src="https://img.shields.io/badge/Design-Material%20Design%203-0B84F3?style=flat-square" alt="Material Design 3" />
@@ -71,16 +74,17 @@
 
 ---
 
-## 测试版构建与验证
+## 下载与安装
 
-> 当前处于持续测试验证阶段，**暂未发布正式版 Release**。
+前往 [**GitHub Releases**](https://github.com/cyychenyiyicyy/StageView/releases/latest) 获取最新打包产物：
 
-每次推送至 `main` 或发起 Pull Request，GitHub Actions ([test-build.yml](.github/workflows/test-build.yml)) 会自动执行：
+- **Windows x64**：下载 `StageView-*-Setup-x64.exe` 一键安装（无需管理员权限），或下载 `-win-x64-portable.zip` 解压即用。
+- **Linux x64（Debian / Ubuntu / UOS / 麒麟等）**：下载 `stageview_*_amd64.deb` 执行 `sudo apt install ./stageview_*_amd64.deb`，或下载 `-linux-x64.tar.gz` 便携运行。
+
+每次推送至 `main`、发起 PR 或打 `v*` 标签，GitHub Actions ([test-build.yml](.github/workflows/test-build.yml)) 都会自动执行：
 1. **静态分析 + 单元/压测/UI 契约测试**（含 60 张照片 × 150 笔迹切换 LRU 显存封顶压测）+ 真实中文字体 MD3 截图产物。
-2. **Linux 通用测试包**：Debian Buster (`glibc <= 2.28`) 构建 `.deb` 与便携 `.tar.gz`，并在 `debian:buster`、`debian:bookworm-slim`、`ubuntu:24.04` 容器中通过无推荐依赖安装与 Xvfb 真实启动冒烟测试。
-3. **Windows x64 测试包**：编译 Release 并打包 Inno Setup 单文件安装程序与便携 ZIP，自动执行静默安装、覆盖安装与卸载完整生命周期验证。
-
-可在 GitHub 仓库的 **Actions → StageView Test Build & Verification** 页面直接下载最新测试构建产物（`StageView-Windows-TestBuild` / `StageView-Linux-TestBuild` / `StageView-UI-Preview`）。
+2. **Linux 通用包与三容器冒烟**：Debian Buster (`glibc <= 2.28`) 构建 `.deb` 与便携 `.tar.gz`，并在 `debian:buster`、`debian:bookworm-slim`、`ubuntu:24.04` 容器中通过无推荐依赖安装与 Xvfb 真实启动冒烟测试。
+3. **Windows x64 安装包与生命周期测试**：编译 Release 并打包 Inno Setup 单文件安装程序与便携 ZIP，自动执行静默安装、覆盖安装与卸载完整验证。
 
 ---
 

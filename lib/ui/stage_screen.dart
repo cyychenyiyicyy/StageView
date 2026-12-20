@@ -177,9 +177,7 @@ class _TopStatusHud extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final cs = Theme.of(context).colorScheme;
-    final photo = controller.selectedPhoto;
     final vp = controller.activeViewport;
-    final cam = controller.camera.state;
 
     return Positioned(
       top: 14,
@@ -188,54 +186,41 @@ class _TopStatusHud extends StatelessWidget {
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: <Widget>[
-          // Left status pill: Live camera or Active reviewed photo
+          // Fixed top-left brand badge: Logo + StageView (always unchanged)
           Material(
-            color: cs.surfaceContainerHigh.withValues(alpha: 0.88),
+            key: const ValueKey<String>('hud_brand_badge'),
+            color: cs.surfaceContainerHigh.withValues(alpha: 0.90),
             shape: RoundedRectangleBorder(
               borderRadius: BorderRadius.circular(999),
               side: BorderSide(
                 color: cs.outlineVariant.withValues(alpha: 0.35),
               ),
             ),
-            child: InkWell(
-              borderRadius: BorderRadius.circular(999),
-              onTap: photo != null
-                  ? () => unawaited(controller.returnToLiveCamera())
-                  : null,
-              child: Padding(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 13,
-                  vertical: 7,
-                ),
-                child: Row(
-                  mainAxisSize: MainAxisSize.min,
-                  children: <Widget>[
-                    Container(
-                      width: 8,
-                      height: 8,
-                      decoration: BoxDecoration(
-                        shape: BoxShape.circle,
-                        color: photo != null
-                            ? cs.primary
-                            : (cam.isDemoFallback
-                                  ? cs.tertiary
-                                  : const Color(0xFF4ADE80)),
-                      ),
+            child: Padding(
+              padding: const EdgeInsets.fromLTRB(8, 6, 14, 6),
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: <Widget>[
+                  ClipRRect(
+                    borderRadius: BorderRadius.circular(6),
+                    child: Image.asset(
+                      'assets/icons/icon128.png',
+                      width: 22,
+                      height: 22,
+                      filterQuality: FilterQuality.medium,
                     ),
-                    const SizedBox(width: 8),
-                    Text(
-                      photo != null
-                          ? '正在查看 ${photo.displayTitle} · 点击返回实时画面'
-                          : (cam.selectedDevice?.name ??
-                                'StageView · 实时展台'),
-                      style: TextStyle(
-                        fontSize: 12,
-                        fontWeight: FontWeight.w600,
-                        color: cs.onSurface,
-                      ),
+                  ),
+                  const SizedBox(width: 8),
+                  Text(
+                    'StageView',
+                    style: TextStyle(
+                      fontSize: 13.5,
+                      fontWeight: FontWeight.w700,
+                      letterSpacing: 0.2,
+                      color: cs.onSurface,
                     ),
-                  ],
-                ),
+                  ),
+                ],
               ),
             ),
           ),
